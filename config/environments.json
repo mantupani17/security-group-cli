@@ -1,0 +1,48 @@
+{
+  "qa": {
+    "region": "us-west-2",
+    "description": "QA Environment",
+    "securityGroups": {
+      "alb": {
+        "id": "sg-0daacd63012e787a2",
+        "description": "Application Load Balancer security group"
+      }
+    }
+  },
+  "cert": {
+    "region": "us-west-2",
+    "description": "Certification Environment",
+    "securityGroups": {
+      "alb": {
+        "id": "sg-xxxxxxxxxxxxxxxxx",
+        "description": "Application Load Balancer security group"
+      },
+      "app": {
+        "id": "sg-yyyyyyyyyyyyyyyyy",
+        "description": "Application/EKS node security group"
+      },
+      "rds": {
+        "id": "sg-zzzzzzzzzzzzzzzzz",
+        "description": "RDS database security group"
+      }
+    }
+  },
+  "production": {
+    "region": "us-west-2",
+    "description": "Production Environment",
+    "securityGroups": {
+      "alb": {
+        "id": "sg-xxxxxxxxxxxxxxxxx",
+        "description": "Application Load Balancer security group"
+      },
+      "app": {
+        "id": "sg-yyyyyyyyyyyyyyyyy",
+        "description": "Application/EKS node security group"
+      },
+      "rds": {
+        "id": "sg-zzzzzzzzzzzzzzzzz",
+        "description": "RDS database security group"
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "allowedCidrs": [
+    {
+      "cidr": "100.96.0.0/16",
+      "description": "Internal VPC CIDR 1"
+    },
+    {
+      "cidr": "10.169.0.0/16",
+      "description": "Internal VPC CIDR 2"
+    },
+    {
+      "cidr": "10.251.0.0/16",
+      "description": "Internal VPC CIDR 3"
+    }
+  ],
+  "egressRules": {
+    "common": [
+      { "port": 53, "protocol": "udp", "description": "DNS UDP" },
+      { "port": 53, "protocol": "tcp", "description": "DNS TCP" },
+      { "port": 80, "protocol": "tcp", "description": "HTTP" },
+      { "port": 443, "protocol": "tcp", "description": "HTTPS" }
+    ],
+    "alb": [
+      { "port": 3000, "protocol": "tcp", "description": "App Backend" },
+      { "port": 5001, "protocol": "tcp", "description": "Internal Service" },
+      { "port": 8080, "protocol": "tcp", "description": "Alternative HTTP" }
+    ],
+    "app": [
+      { "port": 3306, "protocol": "tcp", "description": "MySQL" },
+      { "port": 5432, "protocol": "tcp", "description": "PostgreSQL" },
+      { "port": 6379, "protocol": "tcp", "description": "Redis" },
+      { "port": 9092, "protocol": "tcp", "description": "Kafka" }
+    ],
+    "rds": [
+      { "port": 443, "protocol": "tcp", "description": "AWS API calls" }
+    ]
+  },
+  "sgRuleMappings": {
+    "alb": ["common", "alb"],
+    "app": ["common", "app"],
+    "rds": ["common", "rds"]
+  }
+}

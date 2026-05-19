@@ -1,0 +1,101 @@
+.PHONY: help install build lint format test show update backup
+
+ENV ?= qa
+
+help:
+	@echo "Security Group Egress Manager (NestJS)"
+	@echo ""
+	@echo "Setup:"
+	@echo "  make install        Install dependencies"
+	@echo "  make build          Build the project"
+	@echo ""
+	@echo "Development:"
+	@echo "  make lint           Run linting"
+	@echo "  make format         Format code"
+	@echo "  make test           Run tests"
+	@echo "  make test-cov       Run tests with coverage"
+	@echo ""
+	@echo "Operations:"
+	@echo "  make show ENV=qa    Show current rules for environment"
+	@echo "  make dry-run ENV=qa Dry-run update for environment"
+	@echo "  make update ENV=qa  Update rules for environment"
+	@echo "  make backup ENV=qa  Backup current rules"
+	@echo ""
+	@echo "Shortcuts:"
+	@echo "  make show-qa        Show QA rules"
+	@echo "  make show-prod      Show Production rules"
+	@echo "  make update-qa      Update QA (with confirmation)"
+	@echo "  make update-prod    Update Production (with confirmation)"
+
+install:
+	npm install
+	@echo "Installation complete!"
+
+build:
+	npm run build
+
+lint:
+	npm run lint
+
+format:
+	npm run format
+
+test:
+	npm test
+
+test-cov:
+	npm run test:cov
+
+# Show commands
+show:
+	npm run cli -- show -e $(ENV)
+
+show-qa:
+	npm run cli -- show -e qa
+
+show-cert:
+	npm run cli -- show -e cert
+
+show-prod:
+	npm run cli -- show -e production
+
+# Dry-run commands
+dry-run:
+	npm run cli -- update -e $(ENV) --dry-run
+
+dry-run-qa:
+	npm run cli -- update -e qa --dry-run
+
+dry-run-prod:
+	npm run cli -- update -e production --dry-run
+
+# Update commands
+update:
+	npm run cli -- update -e $(ENV)
+
+update-qa:
+	npm run cli -- update -e qa
+
+update-cert:
+	npm run cli -- update -e cert
+
+update-prod:
+	@echo "=== PRODUCTION UPDATE ==="
+	npm run cli -- update -e production
+
+# Backup commands
+backup:
+	npm run cli -- backup -e $(ENV)
+
+backup-all:
+	npm run cli -- backup -e qa
+	npm run cli -- backup -e cert
+	npm run cli -- backup -e production
+
+# List environments
+list:
+	npm run cli -- list
+
+# Clean
+clean:
+	rm -rf dist node_modules coverage
